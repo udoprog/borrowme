@@ -7,7 +7,6 @@ error[E0277]: `MyType` doesn't implement `Debug`
 13 |     lang: &'a MyType,
    |     ^^^^^^^^^^^^^^^^ the trait `Debug` is not implemented for `MyType`
    |
-   = note: add `#[derive(Debug)]` to `MyType` or manually `impl Debug for MyType`
 help: consider annotating `MyType` with `#[derive(Debug)]`
    |
  6 + #[derive(Debug)]
@@ -38,7 +37,6 @@ error[E0277]: `MyOwnedType` doesn't implement `Debug`
 13 |     lang: &'a MyType,
    |     ^^^^^^^ the trait `Debug` is not implemented for `MyOwnedType`
    |
-   = note: add `#[derive(Debug)]` to `MyOwnedType` or manually `impl Debug for MyOwnedType`
 help: consider annotating `MyOwnedType` with `#[derive(Debug)]`
    |
  7 + #[derive(Debug)]

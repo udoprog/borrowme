@@ -553,12 +553,7 @@ fn process_fields(
             binding: &binding,
         };
 
-        to_owned_entries.push(syn::FieldValue {
-            attrs: Vec::new(),
-            member: member.clone(),
-            colon_token: Some(<Token![:]>::default()),
-            expr: to_owned.as_expr(&bound),
-        });
+        to_owned_entries.push(field_value(member.clone(), to_owned.as_expr(&bound)));
 
         let bound = BoundAccess {
             use_reference: !is_copy,
@@ -567,15 +562,28 @@ fn process_fields(
             binding: &binding,
         };
 
-        borrow_entries.push(syn::FieldValue {
-            attrs: Vec::new(),
-            member,
-            colon_token: Some(<Token![:]>::default()),
-            expr: borrow.as_expr(&bound),
-        });
+        borrow_entries.push(field_value(member, borrow.as_expr(&bound)));
     }
 
     Ok(())
+}
+
+/// Construct `member: expr`, using shorthand syntax if `expr` is the same
+/// identifier as `member`.
+fn field_value(member: syn::Member, expr: syn::Expr) -> syn::FieldValue {
+    let shorthand = match (&member, &expr) {
+        (syn::Member::Named(ident), syn::Expr::Path(path)) => {
+            path.attrs.is_empty() && path.qself.is_none() && path.path.is_ident(ident)
+        }
+        _ => false,
+    };
+
+    syn::FieldValue {
+        attrs: Vec::new(),
+        member,
+        colon_token: (!shorthand).then(<Token![:]>::default),
+        expr,
+    }
 }
 
 /// Calculate the field type span to use for diagnostics such as when there is a
