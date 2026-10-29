@@ -14,7 +14,7 @@ keywords = ["borrow", "lifetime", "macros"]
 categories = ["development-tools", "no-std", "rust-patterns"]
 
 [dependencies]
-syn = { version = "2.0.15", features = ["full", "parsing"] }
+syn = { version = "3.0.9", features = ["full", "parsing"] }
 proc-macro2 = "1.0.56"
 quote = "1.0.26"
 

@@ -487,6 +487,7 @@ fn process_fields(
                         )));
 
                         let ty = syn::Type::Path(syn::TypePath {
+                            attrs: Vec::new(),
                             qself: Some(syn::QSelf {
                                 lt_token: <Token![<]>::default(),
                                 ty: Box::new(as_ty),
@@ -648,7 +649,7 @@ fn process_type(
             let (hint, _) = process_type(&mut ty.elem, ignore, out);
             (hint, None)
         }
-        syn::Type::BareFn(ty) => {
+        syn::Type::FnPtr(ty) => {
             let mut ignore = ignore.clone();
 
             // ignore for <'a, 'b, 'c> lifetimes
@@ -731,8 +732,8 @@ fn process_type(
                         process_generic_type(&mut generics.args, ignore, out);
                     }
                     syn::PathArguments::Parenthesized(generics) => {
-                        for ty in &mut generics.inputs {
-                            process_type(ty, ignore, out);
+                        for arg in &mut generics.inputs {
+                            process_type(&mut arg.ty, ignore, out);
                         }
                     }
                     _ => {}
