@@ -91,9 +91,9 @@
 //!
 //! <br>
 //!
-//! [`Borrow`]: https://docs.rs/borrowme/latest/borrowme/trait.Borrow.html
-//! [`BorrowMut`]: https://docs.rs/borrowme/latest/borrowme/trait.BorrowMut.html
-//! [`ToOwned`]: https://docs.rs/borrowme/latest/borrowme/trait.ToOwned.html
+//! [`Borrow`]: crate::Borrow
+//! [`BorrowMut`]: crate::BorrowMut
+//! [`ToOwned`]: crate::ToOwned
 //! [borrowme-derive]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html#why-isnt-this-a-derive
 //! [borrowme]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html
 //! [generic associated types]: https://blog.rust-lang.org/2022/10/28/gats-stabilization.html
