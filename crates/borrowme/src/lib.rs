@@ -94,12 +94,12 @@
 //! [`Borrow`]: crate::Borrow
 //! [`BorrowMut`]: crate::BorrowMut
 //! [`ToOwned`]: crate::ToOwned
-//! [borrowme-derive]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html#why-isnt-this-a-derive
-//! [borrowme]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html
+//! [borrowme-derive]: macro@crate::borrowme#why-isnt-this-a-derive
+//! [borrowme]: macro@crate::borrowme
 //! [generic associated types]: https://blog.rust-lang.org/2022/10/28/gats-stabilization.html
-//! [std-borrow-mut]: https://doc.rust-lang.org/std/borrow/trait.BorrowMut.html
-//! [std-borrow]: https://doc.rust-lang.org/std/borrow/trait.Borrow.html
-//! [std-to-owned]: https://doc.rust-lang.org/std/borrow/trait.ToOwned.html
+//! [std-borrow-mut]: std::borrow::BorrowMut
+//! [std-borrow]: std::borrow::Borrow
+//! [std-to-owned]: std::borrow::ToOwned
 
 #![cfg_attr(not(feature = "std"), no_std)]
 

@@ -89,9 +89,9 @@ let dictionary2: Dictionary<'_> = borrowme::borrow(&owned_dictionary);
 
 <br>
 
-[`Borrow`]: https://docs.rs/borrowme/0.1.1/borrowme/trait.Borrow.html
-[`BorrowMut`]: https://docs.rs/borrowme/0.1.1/borrowme/trait.BorrowMut.html
-[`ToOwned`]: https://docs.rs/borrowme/0.1.1/borrowme/trait.ToOwned.html
+[`Borrow`]: https://docs.rs/borrowme/latest/borrowme/trait.Borrow.html
+[`BorrowMut`]: https://docs.rs/borrowme/latest/borrowme/trait.BorrowMut.html
+[`ToOwned`]: https://docs.rs/borrowme/latest/borrowme/trait.ToOwned.html
 [borrowme-derive]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html#why-isnt-this-a-derive
 [borrowme]: https://docs.rs/borrowme/latest/borrowme/attr.borrowme.html
 [generic associated types]: https://blog.rust-lang.org/2022/10/28/gats-stabilization.html
